@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>Sahjanand Mart 🇮🇳 — Door-to-Door Free Delivery</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      min-height: 100vh;
+      line-height: 1.45;
+      -webkit-text-size-adjust: 100%;
+    }
+    body { display: flex; flex-direction: column; }
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .gap-1 { gap: 4px; }
+    .gap-1\.5 { gap: 6px; }
+    .gap-2 { gap: 8px; }
+    .gap-3 { gap: 12px; }
+    .min-w-0 { min-width: 0; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .w-full { width: 100%; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* Top India & Free Delivery Strip */
+    .promo-strip {
+      background: linear-gradient(90deg, #ea580c 0%, #ffffff 50%, #15803d 100%);
+      padding: 2px 0 0;
+    }
+    .promo-inner {
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+    }
+    .promo-pill {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+
+    /* Header */
+    .app-header {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ea580c, #d97706);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(217, 119, 6, 0.25);
+    }
+    .brand-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.2;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 11px;
+      color: #64748b;
+      font-weight: 500;
+    }
+
+    /* Nav Tabs */
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: #475569;
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+    .badge-pill {
+      padding: 1px 7px;
+      font-size: 11px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+      font-weight: 700;
+    }
+
+    /* Main Layout */
+    .main-wrap {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 16px;
+      flex: 1;
+    }
+    .shop-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (min-width: 1024px) {
+      .shop-layout {
+        grid-template-columns: minmax(0, 7fr) minmax(320px, 4fr);
+      }
+    }
+
+    /* Cards & Inputs */
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .stack-4 > * + * { margin-top: 16px; }
+    .stack-3 > * + * { margin-top: 12px; }
+    .stack-2 > * + * { margin-top: 8px; }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 9px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 11px;
+      outline: none;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: #d97706;
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15);
+    }
+    .textarea { resize: vertical; }
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+
+    /* Search row */
+    .search-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .search-row { flex-direction: row; align-items: center; }
+    }
+    .search-box { position: relative; flex: 1; }
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: #94a3b8;
+      pointer-events: none;
+    }
+    .search-input { padding-left: 36px; background: #f8fafc; }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 11px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-dark { background: #0f172a; color: #ffffff; }
+    .btn-dark:hover:not(:disabled) { background: #1e293b; }
+    .btn-amber { background: #d97706; color: #ffffff; }
+    .btn-amber:hover:not(:disabled) { background: #b45309; }
+    .btn-emerald { background: #059669; color: #ffffff; }
+    .btn-emerald:hover:not(:disabled) { background: #047857; }
+    .btn-outline { background: #ffffff; color: #334155; border: 1px solid #cbd5e1; }
+    .btn-outline:hover:not(:disabled) { background: #f1f5f9; }
+    .btn-danger-outline { background: #ffffff; color: #e11d48; border: 1px solid #fecdd3; }
+    .btn-danger-outline:hover:not(:disabled) { background: #fff1f2; }
+
+    /* Category Pills */
+    .cat-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cat-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      background: #f1f5f9;
+      color: #475569;
+    }
+    .cat-btn.active { background: #d97706; color: #ffffff; }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 560px) { .product-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1200px) { .product-grid { grid-template-columns: repeat(3, 1fr); } }
+    .prod-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .prod-card.out { opacity: 0.65; }
+    .prod-thumb {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+      object-fit: cover;
+    }
+    .tag-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .tag-green { background: #ecfdf5; color: #047857; }
+    .tag-red { background: #ffe4e6; color: #be123c; }
+    .tag-amber { background: #fef3c7; color: #92400e; }
+    .tag-blue { background: #dbeafe; color: #1d4ed8; }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 2px;
+    }
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .qty-btn-dec { background: #ffffff; color: #0f172a; }
+    .qty-btn-inc { background: #d97706; color: #ffffff; }
+
+    /* Cart Sidebar */
+    .cart-aside {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    @media (min-width: 1024px) {
+      .cart-aside { position: sticky; top: 78px; }
+    }
+    .cart-list { max-height: 250px; overflow-y: auto; }
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #f8fafc;
+      border: 1px solid #f1f5f9;
+      border-radius: 12px;
+      padding: 9px 10px;
+    }
+    .summary-box {
+      background: #f8fafc;
+      border: 1px solid #f1f5f9;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      color: #475569;
+      margin-bottom: 5px;
+    }
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+      padding-top: 8px;
+      margin-top: 6px;
+      border-top: 1px solid #e2e8f0;
+    }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    /* Owner Grids & Tables */
+    .form-grid-settings { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 640px) { .form-grid-settings { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .form-grid-settings { grid-template-columns: repeat(3, 1fr); } }
+
+    .form-grid-add { display: grid; grid-template-columns: 1fr; gap: 12px; align-items: end; }
+    @media (min-width: 640px) { .form-grid-add { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .form-grid-add { grid-template-columns: 2fr 1.5fr 1.2fr 1fr 2fr; } }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th {
+      background: #f8fafc;
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 11px 14px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    td { padding: 10px 14px; border-bottom: 1px solid #f1f5f9; font-size: 13px; vertical-align: middle; }
+    .inline-edit {
+      width: 100%;
+      padding: 5px 8px;
+      font-size: 13px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: transparent;
+      color: #0f172a;
+      font-family: inherit;
+    }
+    .inline-edit:hover, .inline-edit:focus { border-color: #cbd5e1; background: #ffffff; outline: none; }
+
+    /* Stats & Orders */
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (min-width: 640px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
+    .stat-box { border-radius: 12px; padding: 12px; border: 1px solid #e2e8f0; }
+    .orders-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 900px) { .orders-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    /* Footer */
+    .app-footer {
+      background: #0f172a;
+      color: #e2e8f0;
+      margin-top: 28px;
+      border-top: 3px solid #d97706;
+    }
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 13px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .modal-card {
+      background: #ffffff;
+      border-radius: 18px;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+      border: 1px solid #e2e8f0;
+      overflow: hidden;
+      margin: auto;
+    }
+    .modal-top {
+      padding: 12px 18px;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .deliver-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 60;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+    }
+
+    @media print {
+      body * { visibility: hidden !important; }
+      #printable-bill, #printable-bill * { visibility: visible !important; }
+      #printable-bill {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 20px !important;
+        background: #ffffff !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- India & Free Delivery Top Strip -->
+  <div class="promo-strip">
+    <div class="promo-inner">
+      <span>🇮🇳 Indian Store • Sahjanand Mart</span>
+      <span class="promo-pill">🚚 Door-to-Door Free Delivery</span>
+      <span>📞 Order Helpline: 8401262221</span>
+    </div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <!-- Custom Sahjanand Mart SVG Logo -->
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="brand-title truncate">
+            <span id="header-store-name">Sahjanand Mart</span>
+            <span title="India">🇮🇳</span>
+          </h1>
+          <p class="brand-sub">Door-to-Door Free Delivery • USD ($) Billing</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <nav id="main-nav" class="nav-bar" aria-label="Main navigation">
+          <button type="button" data-tab="shop" class="tab-btn active">Customer Shop</button>
+          <button type="button" data-tab="owner" class="tab-btn">Owner: List Products ($)</button>
+          <button type="button" data-tab="bills" class="tab-btn">
+            <span>Orders</span>
+            <span id="bills-count-badge" class="badge-pill">0</span>
+          </button>
+        </nav>
+        <button type="button" id="owner-unlock-btn" class="btn btn-outline hidden">🔒 Owner Login</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-wrap">
+
+    <!-- TAB 1: CUSTOMER SHOP & CHECKOUT -->
+    <section id="view-shop" class="shop-layout">
+      <div class="stack-4">
+        <div class="card stack-3">
+          <div class="search-row">
+            <div class="search-box">
+              <svg class="search-icon" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
+              </svg>
+              <input id="search-input" type="text" placeholder="Search products..." class="input search-input" />
+            </div>
+            <button type="button" id="quick-list-product-btn" class="btn btn-dark">+ List My Product</button>
+          </div>
+          <div id="category-filters" class="cat-pills"></div>
+        </div>
+
+        <div id="product-grid" class="product-grid"></div>
+      </div>
+
+      <!-- Cart & Delivery Bill Generator -->
+      <aside class="cart-aside stack-4">
+        <div class="flex items-center justify-between" style="border-bottom:1px solid #f1f5f9;padding-bottom:10px;">
+          <div class="flex items-center gap-2">
+            <span style="font-size:18px;">🛒</span>
+            <h2 style="margin:0;font-size:16px;font-weight:700;">Your Order</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="cart-item-count" class="tag-pill tag-amber">0 items</span>
+            <button type="button" id="clear-cart-btn" class="btn btn-outline hidden" style="padding:4px 8px;font-size:11px;">Clear</button>
+          </div>
+        </div>
+
+        <div id="cart-items-container" class="cart-list stack-2"></div>
+
+        <div class="summary-box">
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="summary-subtotal" style="font-weight:600;color:#0f172a;">$0.00</span>
+          </div>
+          <div class="summary-row">
+            <span>Door-to-Door Delivery</span>
+            <span id="summary-delivery" style="font-weight:700;color:#059669;">FREE</span>
+          </div>
+          <div id="summary-tax-row" class="summary-row hidden">
+            <span id="summary-tax-label">Tax (0%)</span>
+            <span id="summary-tax" style="font-weight:600;color:#0f172a;">$0.00</span>
+          </div>
+          <div class="summary-total">
+            <span>Total Bill</span>
+            <span id="summary-total" style="color:#b45309;">$0.00</span>
+          </div>
+        </div>
+
+        <form id="checkout-form" class="stack-3">
+          <h3 style="margin:0;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#64748b;">Customer Delivery Details</h3>
+
+          <div>
+            <label for="cust-name" class="field-label">Customer Name *</label>
+            <input id="cust-name" type="text" required placeholder="Enter your full name" class="input" />
+          </div>
+
+          <div>
+            <label for="cust-phone" class="field-label">Phone / WhatsApp *</label>
+            <input id="cust-phone" type="tel" required placeholder="Enter your mobile number" class="input" />
+          </div>
+
+          <div>
+            <label for="cust-address" class="field-label">Delivery Address *</label>
+            <textarea id="cust-address" rows="2" required placeholder="House/Flat No., Street, Area, Landmark, Pin Code" class="textarea"></textarea>
+          </div>
+
+          <div class="two-col">
+            <div>
+              <label for="cust-payment" class="field-label">Payment</label>
+              <select id="cust-payment" class="select">
+                <option value="Cash on Delivery">Cash on Delivery</option>
+                <option value="Online / Card">Online / Card</option>
+                <option value="UPI / Bank Transfer">UPI / Bank Transfer</option>
+              </select>
+            </div>
+            <div>
+              <label for="cust-note" class="field-label">Delivery Note</label>
+              <input id="cust-note" type="text" placeholder="e.g. Call on arrival" class="input" />
+            </div>
+          </div>
+
+          <button type="submit" id="generate-bill-btn" class="btn btn-amber w-full" style="padding:12px 16px;font-size:14px;">
+            <span>Confirm Order &amp; Generate Bill</span>
+          </button>
+        </form>
+      </aside>
+    </section>
+
+    <!-- TAB 2: OWNER PRICE & PRODUCT MANAGER -->
+    <section id="view-owner" class="hidden stack-4">
+      <div class="card stack-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 style="margin:0;font-size:16px;font-weight:700;">Store, Address &amp; Delivery Settings</h2>
+            <p style="margin:2px 0 0;font-size:12px;color:#64748b;">All prices are in US Dollars ($). Delivery is set to Free ($0.00) by default.</p>
+          </div>
+          <button type="button" id="clear-all-products-btn" class="btn btn-danger-outline" style="font-size:12px;">
+            Clear All Products
+          </button>
+        </div>
+
+        <div class="form-grid-settings">
+          <div>
+            <label for="setting-store-name" class="field-label">Store Name</label>
+            <input id="setting-store-name" type="text" class="input" />
+          </div>
+          <div>
+            <label for="setting-store-phone" class="field-label">Order WhatsApp Number (with 91)</label>
+            <input id="setting-store-phone" type="text" placeholder="918401262221" class="input" />
+          </div>
+          <div>
+            <label for="setting-store-address" class="field-label">Store Address</label>
+            <input id="setting-store-address" type="text" class="input" />
+          </div>
+          <div>
+            <label for="setting-delivery-fee" class="field-label">Delivery Fee ($ USD — 0 = Free)</label>
+            <input id="setting-delivery-fee" type="number" min="0" step="0.25" class="input" />
+          </div>
+          <div>
+            <label for="setting-tax-rate" class="field-label">Tax Rate (%)</label>
+            <input id="setting-tax-rate" type="number" min="0" max="50" step="0.5" class="input" />
+          </div>
+          <div>
+            <label for="setting-owner-pin" class="field-label">Owner Unlock PIN</label>
+            <input id="setting-owner-pin" type="text" maxlength="8" placeholder="1234" class="input" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2" style="padding-top:4px;">
+          <button type="button" id="copy-customer-link-btn" class="btn btn-emerald">🔗 Copy Customer-Only Link</button>
+          <button type="button" id="lock-customer-btn" class="btn btn-dark">🔒 Lock to Customer View</button>
+        </div>
+      </div>
+
+      <div class="card stack-3">
+        <div>
+          <h2 style="margin:0;font-size:16px;font-weight:700;">Add New Product</h2>
+          <p style="margin:2px 0 0;font-size:12px;color:#64748b;">Add your products with your own category, pack size, optional photo, and USD ($) price.</p>
+        </div>
+        <form id="add-product-form" class="form-grid-add">
+          <div>
+            <label for="new-prod-name" class="field-label">Product Name *</label>
+            <input id="new-prod-name" type="text" required placeholder="Enter product name" class="input" />
+          </div>
+          <div>
+            <label for="new-prod-category" class="field-label">Category *</label>
+            <input id="new-prod-category" type="text" list="category-datalist" required placeholder="Enter your category" class="input" />
+            <datalist id="category-datalist"></datalist>
+          </div>
+          <div>
+            <label for="new-prod-unit" class="field-label">Unit / Pack *</label>
+            <input id="new-prod-unit" type="text" required placeholder="e.g. 1 pc / 500 g" class="input" />
+          </div>
+          <div>
+            <label for="new-prod-price" class="field-label">Price ($ USD) *</label>
+            <input id="new-prod-price" type="number" min="0.01" step="0.01" required placeholder="4.50" class="input" />
+          </div>
+          <div class="flex items-center gap-2" style="align-items:flex-end;">
+            <div style="width:56px;flex-shrink:0;">
+              <label for="new-prod-emoji" class="field-label">Icon</label>
+              <input id="new-prod-emoji" type="text" value="🛍️" maxlength="4" class="input" style="text-align:center;padding:9px 4px;" />
+            </div>
+            <div class="flex-1 min-w-0">
+              <label for="new-prod-image" class="field-label">Photo (Optional)</label>
+              <label for="new-prod-image" class="btn btn-outline w-full" style="padding:9px 10px;font-size:12px;">
+                <span id="new-prod-image-label" class="truncate">Upload</span>
+              </label>
+              <input id="new-prod-image" type="file" accept="image/*" class="hidden" />
+            </div>
+            <button type="submit" class="btn btn-amber shrink-0" style="padding:10px 16px;">+ Add</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card" style="padding:0;overflow:hidden;">
+        <div class="flex flex-wrap items-center justify-between gap-2" style="padding:16px;border-bottom:1px solid #f1f5f9;">
+          <div>
+            <h2 style="margin:0;font-size:16px;font-weight:700;">Manage Dollar ($) Prices &amp; Stock</h2>
+            <p style="margin:2px 0 0;font-size:12px;color:#64748b;">Edit any product name, category, unit, or dollar price below — updates save automatically.</p>
+          </div>
+          <span id="owner-product-count" class="tag-pill" style="background:#f1f5f9;color:#334155;">0 products</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Category</th>
+                <th>Unit</th>
+                <th>Dollar Price ($)</th>
+                <th>Stock</th>
+                <th style="text-align:right;">Action</th>
+              </tr>
+            </thead>
+            <tbody id="owner-product-rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ORDERS & DELIVERY TRACKER -->
+    <section id="view-bills" class="hidden stack-4">
+      <div class="card stack-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 style="margin:0;font-size:16px;font-weight:700;">Customer Orders (Complete Details)</h2>
+            <p style="margin:2px 0 0;font-size:12px;color:#64748b;">View every item, customer address, dollar total, and delivery status.</p>
+          </div>
+          <select id="bills-status-filter" class="select" style="width:auto;font-size:12px;font-weight:600;">
+            <option value="all">All Orders</option>
+            <option value="Pending">Pending Delivery</option>
+            <option value="Out for Delivery">Out for Delivery</option>
+            <option value="Delivered">Delivered</option>
+          </select>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box" style="background:#f8fafc;">
+            <div style="font-size:11px;font-weight:600;color:#64748b;">Total Orders</div>
+            <div id="stat-total-orders" style="font-size:20px;font-weight:800;color:#0f172a;">0</div>
+          </div>
+          <div class="stat-box" style="background:#fffbeb;border-color:#fde68a;">
+            <div style="font-size:11px;font-weight:600;color:#b45309;">Pending</div>
+            <div id="stat-pending-orders" style="font-size:20px;font-weight:800;color:#92400e;">0</div>
+          </div>
+          <div class="stat-box" style="background:#ecfdf5;border-color:#a7f3d0;">
+            <div style="font-size:11px;font-weight:600;color:#047857;">Delivered</div>
+            <div id="stat-delivered-orders" style="font-size:20px;font-weight:800;color:#065f46;">0</div>
+          </div>
+          <div class="stat-box" style="background:#0f172a;border-color:#0f172a;color:#ffffff;">
+            <div style="font-size:11px;font-weight:600;color:#cbd5e1;">Total Sales ($)</div>
+            <div id="stat-total-sales" style="font-size:20px;font-weight:800;">$0.00</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="bills-list-container" class="orders-grid"></div>
+    </section>
+
+  </main>
+
+  <!-- Store Address & Contact Footer -->
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <div>
+        <div style="font-weight:800;font-size:15px;color:#ffffff;">
+          <span id="footer-store-name">Sahjanand Mart</span> 🇮🇳
+        </div>
+        <div style="color:#94a3b8;font-size:12px;margin-top:2px;">
+          📍 <span id="footer-store-address">Dindoli, Surat, Gujarat — Pin: 394210</span>
+        </div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-weight:700;color:#fbbf24;">🚚 Door-to-Door Free Delivery</div>
+        <div style="font-size:12px;color:#cbd5e1;margin-top:2px;">
+          📞 WhatsApp / Call: <strong id="footer-store-phone">8401262221</strong>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GENERATED BILL MODAL -->
+  <div id="bill-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-top no-print">
+        <span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:#047857;">● Delivery Bill Ready</span>
+        <button type="button" id="close-bill-modal-btn" class="btn btn-outline" style="padding:4px 10px;font-size:13px;">✕</button>
+      </div>
+
+      <div id="printable-bill" class="stack-3" style="padding:20px;font-size:13px;">
+        <div style="text-align:center;border-bottom:1px dashed #cbd5e1;padding-bottom:14px;">
+          <h2 id="bill-store-name" style="margin:0;font-size:20px;font-weight:800;">Sahjanand Mart 🇮🇳</h2>
+          <p id="bill-store-address" style="margin:3px 0 0;font-size:11px;color:#64748b;"></p>
+          <p id="bill-store-phone" style="margin:2px 0 0;font-size:12px;color:#475569;font-weight:600;"></p>
+          <div style="margin-top:8px;display:inline-flex;gap:8px;font-size:12px;color:#475569;background:#f1f5f9;padding:4px 12px;border-radius:999px;">
+            <span>Bill No: <strong id="bill-id" style="color:#0f172a;"></strong></span>
+            <span>•</span>
+            <span id="bill-date"></span>
+          </div>
+        </div>
+
+        <div class="deliver-box stack-2" style="gap:4px;">
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:#92400e;">Deliver To</div>
+          <div id="bill-cust-name" style="font-weight:700;color:#0f172a;font-size:14px;"></div>
+          <div>📞 <span id="bill-cust-phone"></span></div>
+          <div>📍 <span id="bill-cust-address"></span></div>
+          <div id="bill-cust-note-row" class="hidden">📝 Note: <span id="bill-cust-note"></span></div>
+          <div>💳 Payment: <strong id="bill-cust-payment"></strong></div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th style="text-align:center;">Qty</th>
+              <th style="text-align:right;">Rate ($)</th>
+              <th style="text-align:right;">Amount</th>
+            </tr>
+          </thead>
+          <tbody id="bill-items-body"></tbody>
+        </table>
+
+        <div style="border-top:1px dashed #cbd5e1;padding-top:10px;">
+          <div class="summary-row"><span>Subtotal</span><span id="bill-subtotal" style="font-weight:600;color:#0f172a;"></span></div>
+          <div class="summary-row"><span>Door-to-Door Delivery</span><span id="bill-delivery" style="font-weight:700;color:#059669;"></span></div>
+          <div id="bill-tax-row" class="summary-row hidden"><span id="bill-tax-label">Tax</span><span id="bill-tax" style="font-weight:600;color:#0f172a;"></span></div>
+          <div class="summary-total"><span>Grand Total (USD)</span><span id="bill-total" style="color:#b45309;"></span></div>
+        </div>
+
+        <p style="text-align:center;font-size:11px;color:#94a3b8;margin:4px 0 0;">Thank you for shopping with Sahjanand Mart!</p>
+      </div>
+
+      <div class="no-print stack-2" style="padding:14px 18px;background:#f8fafc;border-top:1px solid #e2e8f0;">
+        <a id="whatsapp-send-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-emerald w-full" style="padding:11px 16px;font-size:13px;">
+          <span>📲 Send Order on WhatsApp (8401262221)</span>
+        </a>
+        <p style="margin:0;font-size:11px;text-align:center;color:#64748b;">WhatsApp me pre-filled bill khulega — bas Send (➤) dabayein.</p>
+        <div class="two-col">
+          <button type="button" id="print-bill-btn" class="btn btn-dark">🖨️ Print / PDF</button>
+          <button type="button" id="copy-bill-btn" class="btn btn-outline">📋 Copy Bill Text</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Owner PIN Unlock Modal -->
+  <div id="pin-modal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:340px;padding:18px;">
+      <div class="flex items-center justify-between" style="margin-bottom:12px;">
+        <h3 style="margin:0;font-size:15px;font-weight:700;">Owner Login</h3>
+        <button type="button" id="close-pin-modal-btn" class="btn btn-outline" style="padding:4px 8px;">✕</button>
+      </div>
+      <form id="pin-unlock-form" class="stack-3">
+        <div>
+          <label for="pin-input" class="field-label">Enter Owner PIN (default: 1234)</label>
+          <input id="pin-input" type="password" required placeholder="••••" class="input" />
+        </div>
+        <button type="submit" class="btn btn-amber w-full">Unlock Owner Controls</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const STORAGE_KEY = 'sahjanand_mart_v1';
+    const DEFAULT_PRODUCTS = [];
+
+    const DEFAULT_SETTINGS = {
+      storeName: 'Sahjanand Mart',
+      storePhone: '918401262221',
+      storeAddress: 'Dindoli, Surat, Gujarat — Pin: 394210',
+      deliveryFee: 0,
+      taxRate: 0,
+      ownerPin: '1234'
+    };
+
+    let state = {
+      products: JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)),
+      settings: { ...DEFAULT_SETTINGS },
+      cart: {},
+      bills: [],
+      activeTab: 'shop',
+      selectedCategory: 'All',
+      searchQuery: '',
+      billsFilter: 'all',
+      activeBill: null,
+      customerLocked: false,
+      isCustomerLink: false
+    };
+
+    function encodeCatalogData(payload) {
+      return btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+    }
+
+    function decodeCatalogData(str) {
+      return JSON.parse(decodeURIComponent(escape(atob(str))));
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.products)) state.products = parsed.products;
+          if (parsed.settings) state.settings = { ...DEFAULT_SETTINGS, ...parsed.settings };
+          if (Array.isArray(parsed.bills)) state.bills = parsed.bills;
+        }
+      } catch (e) {}
+
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const hash = window.location.hash || '';
+        if (params.get('mode') === 'customer' || hash.includes('customer')) {
+          state.customerLocked = true;
+          state.isCustomerLink = true;
+          state.activeTab = 'shop';
+        }
+        const match = hash.match(/catalog=([^&]+)/);
+        if (match && match[1]) {
+          const decoded = decodeCatalogData(match[1]);
+          if (Array.isArray(decoded.products)) state.products = decoded.products;
+          if (decoded.settings) state.settings = { ...DEFAULT_SETTINGS, ...decoded.settings };
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          products: state.products,
+          settings: state.settings,
+          bills: state.bills
+        }));
+      } catch (e) {}
+    }
+
+    function normalizeWhatsAppNumber(rawPhone) {
+      let digits = String(rawPhone || '').replace(/[^0-9]/g, '');
+      if (digits.length === 11 && digits.startsWith('0')) digits = digits.slice(1);
+      if (digits.length === 10) return '91' + digits;
+      return digits || '918401262221';
+    }
+
+    function displayPhoneNumber(rawPhone) {
+      const norm = normalizeWhatsAppNumber(rawPhone);
+      return norm.startsWith('91') && norm.length === 12 ? norm.slice(2) : norm;
+    }
+
+    function fmtUSD(amount) {
+      return '$' + (Number(amount) || 0).toFixed(2);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function playOrderRing() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        [880, 1174.66, 1318.51, 1567.98].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.12);
+          gain.gain.setValueAtTime(0.18, ctx.currentTime + idx * 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.12 + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.12);
+          osc.stop(ctx.currentTime + idx * 0.12 + 0.36);
+        });
+      } catch (e) {}
+    }
+
+    function getCartTotals() {
+      let subtotal = 0;
+      let totalItems = 0;
+      const items = [];
+      for (const [prodId, qty] of Object.entries(state.cart)) {
+        if (qty <= 0) continue;
+        const prod = state.products.find(p => p.id === prodId);
+        if (!prod || !prod.inStock) continue;
+        const lineTotal = prod.price * qty;
+        subtotal += lineTotal;
+        totalItems += qty;
+        items.push({ ...prod, qty, lineTotal });
+      }
+      const deliveryFee = items.length > 0 ? (Number(state.settings.deliveryFee) || 0) : 0;
+      const taxRate = Number(state.settings.taxRate) || 0;
+      const taxAmount = subtotal * (taxRate / 100);
+      const total = subtotal + deliveryFee + taxAmount;
+      return { items, totalItems, subtotal, deliveryFee, taxRate, taxAmount, total };
+    }
+
+    function renderBrandAndFooter() {
+      const name = state.settings.storeName || 'Sahjanand Mart';
+      const addr = state.settings.storeAddress || 'Dindoli, Surat, Gujarat — Pin: 394210';
+      const phone = displayPhoneNumber(state.settings.storePhone);
+
+      document.getElementById('header-store-name').textContent = name;
+      document.getElementById('footer-store-name').textContent = name;
+      document.getElementById('footer-store-address').textContent = addr;
+      document.getElementById('footer-store-phone').textContent = phone;
+    }
+
+    function renderTabs() {
+      if (state.customerLocked) state.activeTab = 'shop';
+
+      document.getElementById('main-nav').classList.toggle('hidden', state.customerLocked);
+      document.getElementById('quick-list-product-btn').classList.toggle('hidden', state.customerLocked);
+      document.getElementById('owner-unlock-btn').classList.toggle('hidden', !state.customerLocked || state.isCustomerLink);
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === state.activeTab);
+      });
+
+      document.getElementById('view-shop').classList.toggle('hidden', state.activeTab !== 'shop');
+      document.getElementById('view-owner').classList.toggle('hidden', state.customerLocked || state.activeTab !== 'owner');
+      document.getElementById('view-bills').classList.toggle('hidden', state.customerLocked || state.activeTab !== 'bills');
+
+      renderBrandAndFooter();
+      document.getElementById('bills-count-badge').textContent = state.bills.length;
+    }
+
+    function renderCatalog() {
+      const uniqueCats = [...new Set(state.products.map(p => p.category).filter(Boolean))];
+      const datalist = document.getElementById('category-datalist');
+      if (datalist) datalist.innerHTML = uniqueCats.map(c => `<option value="${escapeHtml(c)}"></option>`).join('');
+
+      const categories = uniqueCats.length > 0 ? ['All', ...uniqueCats] : [];
+      if (!categories.includes(state.selectedCategory)) state.selectedCategory = 'All';
+
+      const catContainer = document.getElementById('category-filters');
+      catContainer.innerHTML = categories.map(cat => {
+        const active = cat === state.selectedCategory;
+        return `<button type="button" data-cat="${escapeHtml(cat)}" class="cat-btn ${active ? 'active' : ''}">${escapeHtml(cat)}</button>`;
+      }).join('');
+
+      const q = state.searchQuery.trim().toLowerCase();
+      const filtered = state.products.filter(p => {
+        const matchCat = state.selectedCategory === 'All' || p.category === state.selectedCategory;
+        const matchSearch = !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.unit.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      const grid = document.getElementById('product-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="card" style="grid-column:1 / -1;padding:36px 20px;text-align:center;color:#64748b;font-size:14px;">
+            <p style="margin:0 0 12px;">${state.products.length === 0 ? 'Abhi store me koi product list nahi hai.' : 'No products match your search.'}</p>
+            ${state.products.length === 0 && !state.customerLocked ? '<button type="button" id="empty-list-prod-btn" class="btn btn-amber">+ List Your First Product</button>' : ''}
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(prod => {
+        const qty = state.cart[prod.id] || 0;
+        const out = !prod.inStock;
+        const thumbHtml = prod.image
+          ? `<img src="${prod.image}" alt="${escapeHtml(prod.name)}" class="prod-thumb" />`
+          : `<div class="prod-thumb">${escapeHtml(prod.emoji || '🛍️')}</div>`;
+
+        return `
+          <div class="prod-card ${out ? 'out' : ''}">
+            <div class="flex items-start justify-between gap-2">
+              ${thumbHtml}
+              <span class="tag-pill ${out ? 'tag-red' : 'tag-green'}">${out ? 'Out of Stock' : escapeHtml(prod.category)}</span>
+            </div>
+            <div>
+              <h3 style="margin:0;font-size:14px;font-weight:700;color:#0f172a;">${escapeHtml(prod.name)}</h3>
+              <p style="margin:3px 0 0;font-size:12px;color:#64748b;">${escapeHtml(prod.unit)}</p>
+            </div>
+            <div class="flex items-center justify-between" style="padding-top:10px;border-top:1px solid #f1f5f9;">
+              <span style="font-size:16px;font-weight:800;color:#0f172a;">${fmtUSD(prod.price)}</span>
+              ${out
+                ? `<span style="font-size:12px;font-weight:600;color:#e11d48;">Unavailable</span>`
+                : qty > 0
+                  ? `<div class="qty-stepper">
+                      <button type="button" data-action="dec" data-id="${escapeHtml(prod.id)}" class="cart-act-btn qty-btn qty-btn-dec">−</button>
+                      <span style="min-width:20px;text-align:center;font-size:12px;font-weight:700;">${qty}</span>
+                      <button type="button" data-action="inc" data-id="${escapeHtml(prod.id)}" class="cart-act-btn qty-btn qty-btn-inc">+</button>
+                    </div>`
+                  : `<button type="button" data-action="inc" data-id="${escapeHtml(prod.id)}" class="cart-act-btn btn btn-dark" style="padding:6px 12px;font-size:12px;">+ Add</button>`
+              }
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderCart() {
+      const { items, totalItems, subtotal, deliveryFee, taxRate, taxAmount, total } = getCartTotals();
+
+      document.getElementById('cart-item-count').textContent = `${totalItems} ${totalItems === 1 ? 'item' : 'items'}`;
+      document.getElementById('clear-cart-btn').classList.toggle('hidden', items.length === 0);
+
+      const container = document.getElementById('cart-items-container');
+      if (items.length === 0) {
+        container.innerHTML = `<div style="text-align:center;padding:20px 8px;color:#94a3b8;font-size:12px;">Select products from Sahjanand Mart to order.</div>`;
+      } else {
+        container.innerHTML = items.map(item => `
+          <div class="cart-item">
+            <div class="min-w-0 flex-1">
+              <div class="truncate" style="font-size:12px;font-weight:700;color:#0f172a;">${escapeHtml(item.emoji)} ${escapeHtml(item.name)}</div>
+              <div style="font-size:11px;color:#64748b;">${fmtUSD(item.price)} × ${item.qty}</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <div class="qty-stepper" style="background:#ffffff;border-color:#e2e8f0;">
+                <button type="button" data-action="dec" data-id="${escapeHtml(item.id)}" class="cart-act-btn qty-btn" style="background:#f8fafc;width:22px;height:22px;">−</button>
+                <span style="padding:0 4px;font-size:12px;font-weight:700;">${item.qty}</span>
+                <button type="button" data-action="inc" data-id="${escapeHtml(item.id)}" class="cart-act-btn qty-btn" style="background:#f8fafc;width:22px;height:22px;">+</button>
+              </div>
+              <span style="font-size:12px;font-weight:700;min-width:52px;text-align:right;">${fmtUSD(item.lineTotal)}</span>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('summary-subtotal').textContent = fmtUSD(subtotal);
+      const delEl = document.getElementById('summary-delivery');
+      if (deliveryFee === 0) {
+        delEl.textContent = 'FREE';
+        delEl.style.color = '#059669';
+      } else {
+        delEl.textContent = fmtUSD(deliveryFee);
+        delEl.style.color = '#0f172a';
+      }
+
+      const taxRow = document.getElementById('summary-tax-row');
+      if (taxRate > 0 && items.length > 0) {
+        taxRow.classList.remove('hidden');
+        document.getElementById('summary-tax-label').textContent = `Tax (${taxRate}%)`;
+        document.getElementById('summary-tax').textContent = fmtUSD(taxAmount);
+      } else {
+        taxRow.classList.add('hidden');
+      }
+
+      document.getElementById('summary-total').textContent = fmtUSD(total);
+      document.getElementById('generate-bill-btn').disabled = items.length === 0;
+    }
+
+    function renderOwner() {
+      document.getElementById('setting-store-name').value = state.settings.storeName;
+      document.getElementById('setting-store-phone').value = state.settings.storePhone;
+      document.getElementById('setting-store-address').value = state.settings.storeAddress;
+      document.getElementById('setting-delivery-fee').value = state.settings.deliveryFee;
+      document.getElementById('setting-tax-rate').value = state.settings.taxRate;
+      document.getElementById('setting-owner-pin').value = state.settings.ownerPin || '1234';
+      document.getElementById('owner-product-count').textContent = `${state.products.length} products`;
+
+      const tbody = document.getElementById('owner-product-rows');
+      if (state.products.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="padding:32px;text-align:center;color:#94a3b8;font-size:13px;">No products listed. Use the form above to list your own products.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = state.products.map(prod => `
+        <tr>
+          <td>
+            <div class="flex items-center gap-2" style="min-width:160px;">
+              ${prod.image
+                ? `<img src="${prod.image}" alt="${escapeHtml(prod.name)}" style="width:30px;height:30px;border-radius:8px;object-fit:cover;flex-shrink:0;" />`
+                : `<span style="font-size:18px;flex-shrink:0;">${escapeHtml(prod.emoji || '🛍️')}</span>`}
+              <input type="text" value="${escapeHtml(prod.name)}" data-id="${escapeHtml(prod.id)}" class="inline-edit owner-name-input" style="font-weight:600;" />
+            </div>
+          </td>
+          <td><input type="text" value="${escapeHtml(prod.category)}" data-id="${escapeHtml(prod.id)}" list="category-datalist" class="inline-edit owner-cat-input" style="width:110px;font-size:12px;" /></td>
+          <td><input type="text" value="${escapeHtml(prod.unit)}" data-id="${escapeHtml(prod.id)}" class="inline-edit owner-unit-input" style="width:90px;font-size:12px;" /></td>
+          <td>
+            <div style="position:relative;width:100px;">
+              <span style="position:absolute;left:9px;top:50%;transform:translateY(-50%);color:#94a3b8;font-size:12px;font-weight:700;">$</span>
+              <input type="number" min="0.01" step="0.01" value="${Number(prod.price).toFixed(2)}" data-id="${escapeHtml(prod.id)}" class="input owner-price-input" style="padding:6px 8px 6px 22px;font-weight:700;font-size:13px;" />
+            </div>
+          </td>
+          <td>
+            <button type="button" data-id="${escapeHtml(prod.id)}" class="owner-stock-btn tag-pill ${prod.inStock ? 'tag-green' : 'tag-red'}" style="border:none;cursor:pointer;">
+              ${prod.inStock ? 'In Stock' : 'Out of Stock'}
+            </button>
+          </td>
+          <td style="text-align:right;">
+            <button type="button" data-id="${escapeHtml(prod.id)}" class="owner-del-btn btn btn-danger-outline" style="padding:5px 10px;font-size:12px;">Delete</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function renderBills() {
+      const totalOrders = state.bills.length;
+      const pendingOrders = state.bills.filter(b => b.status === 'Pending').length;
+      const deliveredOrders = state.bills.filter(b => b.status === 'Delivered').length;
+      const totalSales = state.bills.reduce((sum, b) => sum + (Number(b.total) || 0), 0);
+
+      document.getElementById('stat-total-orders').textContent = totalOrders;
+      document.getElementById('stat-pending-orders').textContent = pendingOrders;
+      document.getElementById('stat-delivered-orders').textContent = deliveredOrders;
+      document.getElementById('stat-total-sales').textContent = fmtUSD(totalSales);
+
+      const container = document.getElementById('bills-list-container');
+      const filtered = state.bills.filter(b => state.billsFilter === 'all' || b.status === state.billsFilter);
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="card" style="grid-column:1 / -1;padding:36px 20px;text-align:center;color:#64748b;font-size:13px;">Abhi koi order nahi aaya hai. Customer Shop me order confirm karne par poora order yahan dikhega.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(bill => {
+        const badgeClass = bill.status === 'Delivered' ? 'tag-green' : bill.status === 'Out for Delivery' ? 'tag-blue' : 'tag-amber';
+        const itemsHtml = bill.items.map(it => `
+          <div class="flex items-center justify-between" style="font-size:12px;padding:4px 0;border-bottom:1px solid #f1f5f9;">
+            <span>${escapeHtml(it.name)} <span style="color:#94a3b8;">(${escapeHtml(it.unit)})</span> × <strong>${it.qty}</strong></span>
+            <strong>${fmtUSD(it.lineTotal)}</strong>
+          </div>
+        `).join('');
+
+        return `
+          <div class="card stack-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  <strong style="font-size:14px;">${escapeHtml(bill.id)}</strong>
+                  <span class="tag-pill ${badgeClass}">${escapeHtml(bill.status)}</span>
+                </div>
+                <div style="font-size:11px;color:#94a3b8;margin-top:2px;">${escapeHtml(bill.date)}</div>
+              </div>
+              <strong style="font-size:17px;color:#b45309;">${fmtUSD(bill.total)}</strong>
+            </div>
+
+            <div class="deliver-box">
+              <div style="font-weight:700;color:#0f172a;">${escapeHtml(bill.customer.name)} • 📞 ${escapeHtml(bill.customer.phone)}</div>
+              <div>📍 ${escapeHtml(bill.customer.address)}</div>
+              ${bill.customer.note ? `<div>📝 Note: ${escapeHtml(bill.customer.note)}</div>` : ''}
+              <div>💳 ${escapeHtml(bill.customer.payment)}</div>
+            </div>
+
+            <div style="background:#f8fafc;border:1px solid #f1f5f9;border-radius:12px;padding:10px;">
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:#64748b;margin-bottom:4px;">Ordered Items (${bill.items.length})</div>
+              ${itemsHtml}
+              <div class="flex justify-between" style="padding-top:6px;margin-top:4px;font-size:12px;color:#475569;">
+                <span>Subtotal: ${fmtUSD(bill.subtotal)} | Delivery: ${bill.deliveryFee === 0 ? 'FREE' : fmtUSD(bill.deliveryFee)}</span>
+                <strong style="color:#0f172a;">Total: ${fmtUSD(bill.total)}</strong>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2">
+              <select data-bill-id="${escapeHtml(bill.id)}" class="select bill-status-select" style="width:auto;font-size:12px;font-weight:600;padding:6px 10px;">
+                <option value="Pending" ${bill.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                <option value="Out for Delivery" ${bill.status === 'Out for Delivery' ? 'selected' : ''}>Out for Delivery</option>
+                <option value="Delivered" ${bill.status === 'Delivered' ? 'selected' : ''}>Delivered</option>
+              </select>
+              <button type="button" data-bill-id="${escapeHtml(bill.id)}" class="view-bill-btn btn btn-dark" style="font-size:12px;padding:7px 12px;">View / Print Bill</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function buildWhatsAppText(bill) {
+      const lines = [
+        `*${bill.storeName}* 🇮🇳 - Delivery Bill`,
+        `Bill No: ${bill.id}`,
+        `Date: ${bill.date}`,
+        `--------------------------------`,
+        `*Customer:* ${bill.customer.name}`,
+        `*Phone:* ${bill.customer.phone}`,
+        `*Address:* ${bill.customer.address}`
+      ];
+      if (bill.customer.note) lines.push(`*Note:* ${bill.customer.note}`);
+      lines.push(`*Payment:* ${bill.customer.payment}`);
+      lines.push(`--------------------------------`);
+      bill.items.forEach(it => lines.push(`${it.name} (${it.unit}) × ${it.qty} = ${fmtUSD(it.lineTotal)}`));
+      lines.push(`--------------------------------`);
+      lines.push(`Subtotal: ${fmtUSD(bill.subtotal)}`);
+      lines.push(`Delivery: ${bill.deliveryFee === 0 ? 'FREE (Door-to-Door)' : fmtUSD(bill.deliveryFee)}`);
+      if (bill.taxRate > 0) lines.push(`Tax (${bill.taxRate}%): ${fmtUSD(bill.taxAmount)}`);
+      lines.push(`*Grand Total: ${fmtUSD(bill.total)}*`);
+      return lines.join('\n');
+    }
+
+    function openBillModal(bill) {
+      state.activeBill = bill;
+      document.getElementById('bill-store-name').textContent = `${bill.storeName} 🇮🇳`;
+      document.getElementById('bill-store-address').textContent = bill.storeAddress || 'Dindoli, Surat, Gujarat — Pin: 394210';
+      document.getElementById('bill-store-phone').textContent = `WhatsApp / Call: ${displayPhoneNumber(bill.storePhone)}`;
+      document.getElementById('bill-id').textContent = bill.id;
+      document.getElementById('bill-date').textContent = bill.date;
+
+      document.getElementById('bill-cust-name').textContent = bill.customer.name;
+      document.getElementById('bill-cust-phone').textContent = bill.customer.phone;
+      document.getElementById('bill-cust-address').textContent = bill.customer.address;
+      document.getElementById('bill-cust-payment').textContent = bill.customer.payment;
+
+      const noteRow = document.getElementById('bill-cust-note-row');
+      if (bill.customer.note) {
+        noteRow.classList.remove('hidden');
+        document.getElementById('bill-cust-note').textContent = bill.customer.note;
+      } else {
+        noteRow.classList.add('hidden');
+      }
+
+      document.getElementById('bill-items-body').innerHTML = bill.items.map(it => `
+        <tr>
+          <td style="padding:7px 4px;font-weight:600;">${escapeHtml(it.name)} <span style="font-size:11px;color:#94a3b8;">(${escapeHtml(it.unit)})</span></td>
+          <td style="padding:7px 4px;text-align:center;">${it.qty}</td>
+          <td style="padding:7px 4px;text-align:right;color:#475569;">${fmtUSD(it.price)}</td>
+          <td style="padding:7px 4px;text-align:right;font-weight:700;">${fmtUSD(it.lineTotal)}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('bill-subtotal').textContent = fmtUSD(bill.subtotal);
+      document.getElementById('bill-delivery').textContent = bill.deliveryFee === 0 ? 'FREE' : fmtUSD(bill.deliveryFee);
+
+      const taxRow = document.getElementById('bill-tax-row');
+      if (bill.taxRate > 0) {
+        taxRow.classList.remove('hidden');
+        document.getElementById('bill-tax-label').textContent = `Tax (${bill.taxRate}%)`;
+        document.getElementById('bill-tax').textContent = fmtUSD(bill.taxAmount);
+      } else {
+        taxRow.classList.add('hidden');
+      }
+
+      document.getElementById('bill-total').textContent = fmtUSD(bill.total);
+
+      const waNormalized = normalizeWhatsAppNumber(bill.storePhone);
+      const waDisplay = displayPhoneNumber(bill.storePhone);
+      const waBtn = document.getElementById('whatsapp-send-btn');
+      waBtn.href = `https://api.whatsapp.com/send?phone=${waNormalized}&text=${encodeURIComponent(buildWhatsAppText(bill))}`;
+      waBtn.innerHTML = `<span>📲 Send Order on WhatsApp (${escapeHtml(waDisplay)})</span>`;
+
+      document.getElementById('bill-modal').classList.remove('hidden');
+    }
+
+    function closeBillModal() {
+      document.getElementById('bill-modal').classList.add('hidden');
+    }
+
+    function copyTextFallback(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).catch(() => legacyCopy(text));
+      }
+      legacyCopy(text);
+      return Promise.resolve();
+    }
+
+    function legacyCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } finally { document.body.removeChild(ta); }
+    }
+
+    function renderAll() {
+      renderTabs();
+      renderCatalog();
+      renderCart();
+      renderOwner();
+      renderBills();
+    }
+
+    function goToProductListing() {
+      state.activeTab = 'owner';
+      renderTabs();
+      const nameInput = document.getElementById('new-prod-name');
+      if (nameInput) nameInput.focus();
+    }
+
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('#empty-list-prod-btn')) { goToProductListing(); return; }
+      const tabBtn = e.target.closest('.tab-btn');
+      if (tabBtn) { state.activeTab = tabBtn.dataset.tab; renderTabs(); return; }
+      const catBtn = e.target.closest('.cat-btn');
+      if (catBtn) { state.selectedCategory = catBtn.dataset.cat; renderCatalog(); return; }
+      const cartBtn = e.target.closest('.cart-act-btn');
+      if (cartBtn) {
+        const id = cartBtn.dataset.id;
+        const action = cartBtn.dataset.action;
+        const current = state.cart[id] || 0;
+        if (action === 'inc') state.cart[id] = current + 1;
+        else if (current <= 1) delete state.cart[id];
+        else state.cart[id] = current - 1;
+        renderCatalog();
+        renderCart();
+        return;
+      }
+      const stockBtn = e.target.closest('.owner-stock-btn');
+      if (stockBtn) {
+        const prod = state.products.find(p => p.id === stockBtn.dataset.id);
+        if (prod) {
+          prod.inStock = !prod.inStock;
+          if (!prod.inStock) delete state.cart[prod.id];
+          saveState();
+          renderAll();
+          showToast(`${prod.name}: ${prod.inStock ? 'In Stock' : 'Out of Stock'}`);
+        }
+        return;
+      }
+      const delBtn = e.target.closest('.owner-del-btn');
+      if (delBtn) {
+        const id = delBtn.dataset.id;
+        state.products = state.products.filter(p => p.id !== id);
+        delete state.cart[id];
+        saveState();
+        renderAll();
+        showToast('Product removed');
+        return;
+      }
+      const viewBillBtn = e.target.closest('.view-bill-btn');
+      if (viewBillBtn) {
+        const bill = state.bills.find(b => b.id === viewBillBtn.dataset.billId);
+        if (bill) openBillModal(bill);
+      }
+    });
+
+    document.getElementById('quick-list-product-btn').addEventListener('click', goToProductListing);
+    document.getElementById('search-input').addEventListener('input', (e) => { state.searchQuery = e.target.value; renderCatalog(); });
+    document.getElementById('clear-cart-btn').addEventListener('click', () => { state.cart = {}; renderCatalog(); renderCart(); });
+
+    document.getElementById('checkout-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const totals = getCartTotals();
+      if (totals.items.length === 0) { showToast('Please add at least one product'); return; }
+
+      const bill = {
+        id: 'SM-' + (1001 + state.bills.length),
+        date: new Date().toLocaleString(),
+        storeName: state.settings.storeName || 'Sahjanand Mart',
+        storePhone: state.settings.storePhone || '918401262221',
+        storeAddress: state.settings.storeAddress || 'Dindoli, Surat, Gujarat — Pin: 394210',
+        customer: {
+          name: document.getElementById('cust-name').value.trim(),
+          phone: document.getElementById('cust-phone').value.trim(),
+          address: document.getElementById('cust-address').value.trim(),
+          payment: document.getElementById('cust-payment').value,
+          note: document.getElementById('cust-note').value.trim()
+        },
+        items: totals.items,
+        subtotal: totals.subtotal,
+        deliveryFee: totals.deliveryFee,
+        taxRate: totals.taxRate,
+        taxAmount: totals.taxAmount,
+        total: totals.total,
+        status: 'Pending'
+      };
+
+      state.bills.unshift(bill);
+      state.cart = {};
+      saveState();
+      e.target.reset();
+      renderAll();
+      playOrderRing();
+      openBillModal(bill);
+
+      const waNormalized = normalizeWhatsAppNumber(bill.storePhone);
+      const waUrl = `https://api.whatsapp.com/send?phone=${waNormalized}&text=${encodeURIComponent(buildWhatsAppText(bill))}`;
+      try { window.open(waUrl, '_blank', 'noopener,noreferrer'); } catch (err) {}
+      showToast(`Order confirmed! WhatsApp bill ${bill.id} ready`);
+    });
+
+    document.getElementById('setting-store-name').addEventListener('input', (e) => {
+      state.settings.storeName = e.target.value || 'Sahjanand Mart';
+      saveState();
+      renderBrandAndFooter();
+    });
+    document.getElementById('setting-store-phone').addEventListener('input', (e) => {
+      state.settings.storePhone = e.target.value;
+      saveState();
+      renderBrandAndFooter();
+    });
+    document.getElementById('setting-store-address').addEventListener('input', (e) => {
+      state.settings.storeAddress = e.target.value;
+      saveState();
+      renderBrandAndFooter();
+    });
+    document.getElementById('setting-delivery-fee').addEventListener('input', (e) => {
+      const val = parseFloat(e.target.value);
+      state.settings.deliveryFee = isNaN(val) || val < 0 ? 0 : val;
+      saveState();
+      renderCart();
+    });
+    document.getElementById('setting-tax-rate').addEventListener('input', (e) => {
+      const val = parseFloat(e.target.value);
+      state.settings.taxRate = isNaN(val) || val < 0 ? 0 : val;
+      saveState();
+      renderCart();
+    });
+    document.getElementById('setting-owner-pin').addEventListener('input', (e) => {
+      state.settings.ownerPin = e.target.value.trim() || '1234';
+      saveState();
+    });
+
+    document.getElementById('lock-customer-btn').addEventListener('click', () => {
+      state.customerLocked = true;
+      state.isCustomerLink = false;
+      renderTabs();
+      showToast('Locked to Customer Order Mode');
+    });
+
+    document.getElementById('copy-customer-link-btn').addEventListener('click', () => {
+      const base = window.location.href.split('#')[0].split('?')[0];
+      const minimalProducts = state.products.map(({ image, ...rest }) => rest);
+      const payload = encodeCatalogData({
+        products: minimalProducts,
+        settings: {
+          storeName: state.settings.storeName,
+          storePhone: state.settings.storePhone,
+          storeAddress: state.settings.storeAddress,
+          deliveryFee: state.settings.deliveryFee,
+          taxRate: state.settings.taxRate
+        }
+      });
+      const url = `${base}?mode=customer#catalog=${payload}`;
+      copyTextFallback(url).then(() => showToast('Customer-only link copied!'));
+    });
+
+    document.getElementById('owner-unlock-btn').addEventListener('click', () => {
+      document.getElementById('pin-modal').classList.remove('hidden');
+      document.getElementById('pin-input').value = '';
+      document.getElementById('pin-input').focus();
+    });
+    document.getElementById('close-pin-modal-btn').addEventListener('click', () => {
+      document.getElementById('pin-modal').classList.add('hidden');
+    });
+    document.getElementById('pin-unlock-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (document.getElementById('pin-input').value.trim() === (state.settings.ownerPin || '1234')) {
+        state.customerLocked = false;
+        document.getElementById('pin-modal').classList.add('hidden');
+        renderTabs();
+        showToast('Owner mode unlocked');
+      } else {
+        showToast('Incorrect PIN');
+      }
+    });
+
+    let pendingProductImage = '';
+    document.getElementById('new-prod-image').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      const label = document.getElementById('new-prod-image-label');
+      if (!file) { pendingProductImage = ''; label.textContent = 'Upload'; return; }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 240;
+          const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(img.width * scale));
+          canvas.height = Math.max(1, Math.round(img.height * scale));
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          pendingProductImage = canvas.toDataURL('image/jpeg', 0.8);
+          label.textContent = 'Photo Ready';
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('owner-product-rows').addEventListener('change', (e) => {
+      const priceInput = e.target.closest('.owner-price-input');
+      if (priceInput) {
+        const val = parseFloat(priceInput.value);
+        const prod = state.products.find(p => p.id === priceInput.dataset.id);
+        if (!prod) return;
+        if (isNaN(val) || val <= 0) { priceInput.value = prod.price.toFixed(2); showToast('Enter a valid price above $0.00'); return; }
+        prod.price = Math.round(val * 100) / 100;
+        priceInput.value = prod.price.toFixed(2);
+        saveState(); renderCatalog(); renderCart();
+        showToast(`Updated ${prod.name} to ${fmtUSD(prod.price)}`);
+        return;
+      }
+      const nameInput = e.target.closest('.owner-name-input');
+      if (nameInput) {
+        const prod = state.products.find(p => p.id === nameInput.dataset.id);
+        const val = nameInput.value.trim();
+        if (prod && val) { prod.name = val; saveState(); renderCatalog(); renderCart(); showToast('Product name updated'); }
+        else if (prod) nameInput.value = prod.name;
+        return;
+      }
+      const catInput = e.target.closest('.owner-cat-input');
+      if (catInput) {
+        const prod = state.products.find(p => p.id === catInput.dataset.id);
+        const val = catInput.value.trim();
+        if (prod && val) { prod.category = val; saveState(); renderCatalog(); showToast('Category updated'); }
+        else if (prod) catInput.value = prod.category;
+        return;
+      }
+      const unitInput = e.target.closest('.owner-unit-input');
+      if (unitInput) {
+        const prod = state.products.find(p => p.id === unitInput.dataset.id);
+        const val = unitInput.value.trim();
+        if (prod && val) { prod.unit = val; saveState(); renderCatalog(); renderCart(); showToast('Unit updated'); }
+        else if (prod) unitInput.value = prod.unit;
+      }
+    });
+
+    document.getElementById('add-product-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('new-prod-name').value.trim();
+      const category = document.getElementById('new-prod-category').value.trim() || 'General';
+      const unit = document.getElementById('new-prod-unit').value.trim();
+      const price = parseFloat(document.getElementById('new-prod-price').value);
+      const emoji = document.getElementById('new-prod-emoji').value.trim() || '🛍️';
+
+      if (!name || !unit || isNaN(price) || price <= 0) { showToast('Please enter valid product details and price'); return; }
+
+      const newProd = {
+        id: 'p_' + Date.now(),
+        name, category, unit,
+        price: Math.round(price * 100) / 100,
+        emoji,
+        image: pendingProductImage || '',
+        inStock: true
+      };
+
+      state.products.unshift(newProd);
+      saveState();
+      e.target.reset();
+      pendingProductImage = '';
+      document.getElementById('new-prod-emoji').value = '🛍️';
+      document.getElementById('new-prod-category').value = category;
+      document.getElementById('new-prod-image-label').textContent = 'Upload';
+      renderAll();
+      document.getElementById('new-prod-name').focus();
+      showToast(`Added ${name} at ${fmtUSD(newProd.price)}`);
+    });
+
+    let clearConfirmTimer = null;
+    document.getElementById('clear-all-products-btn').addEventListener('click', (e) => {
+      const btn = e.currentTarget;
+      if (btn.dataset.armed !== '1') {
+        btn.dataset.armed = '1';
+        btn.textContent = 'Confirm Clear All?';
+        clearConfirmTimer = setTimeout(() => { btn.dataset.armed = '0'; btn.textContent = 'Clear All Products'; }, 3000);
+        return;
+      }
+      if (clearConfirmTimer) clearTimeout(clearConfirmTimer);
+      btn.dataset.armed = '0';
+      btn.textContent = 'Clear All Products';
+      state.products = [];
+      state.cart = {};
+      saveState();
+      renderAll();
+      showToast('All products cleared');
+    });
+
+    document.getElementById('bills-status-filter').addEventListener('change', (e) => { state.billsFilter = e.target.value; renderBills(); });
+
+    document.getElementById('bills-list-container').addEventListener('change', (e) => {
+      const sel = e.target.closest('.bill-status-select');
+      if (!sel) return;
+      const bill = state.bills.find(b => b.id === sel.dataset.billId);
+      if (bill) { bill.status = sel.value; saveState(); renderBills(); showToast(`${bill.id} marked as ${bill.status}`); }
+    });
+
+    document.getElementById('close-bill-modal-btn').addEventListener('click', closeBillModal);
+    document.getElementById('bill-modal').addEventListener('click', (e) => { if (e.target.id === 'bill-modal') closeBillModal(); });
+    document.getElementById('print-bill-btn').addEventListener('click', () => window.print());
+    document.getElementById('copy-bill-btn').addEventListener('click', () => {
+      if (!state.activeBill) return;
+      copyTextFallback(buildWhatsAppText(state.activeBill)).then(() => showToast('Bill copied for WhatsApp!'));
+    });
+
+    loadState();
+    renderAll();
+  </script>
+</body>
+</html>
